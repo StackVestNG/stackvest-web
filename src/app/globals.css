@@ -3,13 +3,32 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --brand: #8bc53d;
+  --brand-dark: #012f13;
+  --brand-pale: #e2f0cc;
+  --brand-mist: #f4fce5;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-pale: var(--brand-pale);
+  --color-brand-mist: var(--brand-mist);
+  --color-footer: var(--brand-dark);
+  --color-footer-muted: #a7bdb6;
+  --color-footer-accent: #f2b84b;
+  --color-footer-hover: var(--brand);
+  --font-sans: var(--font-bricolage-grotesque);
   --font-mono: var(--font-geist-mono);
+  --animate-marquee: marquee 90s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-100%);
+    }
+  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +38,35 @@
   }
 }
 
+/* Frosted glass. Set --glass-opacity to make a surface more or less solid. */
+@utility glass {
+  border: 1px solid rgb(255 255 255 / 60%);
+  background-color: rgb(255 255 255 / var(--glass-opacity, 60%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 70%),
+    0 0 0 1px rgb(1 47 19 / 6%),
+    0 8px 32px rgb(1 47 19 / 12%);
+  backdrop-filter: blur(20px) saturate(180%);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: white;
+    backdrop-filter: none;
+  }
+}
+
+/* Keep linked sections and focused items clear of the floating navbar. */
+html {
+  scroll-padding-top: 7rem;
+}
+
+/* Stop the page from scrolling behind an open modal. */
+html:has(dialog:modal) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-bricolage-grotesque), Arial, sans-serif;
 }

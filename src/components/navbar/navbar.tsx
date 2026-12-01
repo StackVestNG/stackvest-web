@@ -7,6 +7,7 @@ import { DownloadButton } from "./download-button";
 import { MobileNavigation } from "./mobile-navigation";
 import { NavbarLogo } from "./navbar-logo";
 import { useBackgroundBehind } from "./use-background-behind";
+import { useCloseOnDesktop } from "./use-close-on-desktop";
 import { useDismissibleMenu } from "./use-dismissible-menu";
 
 const MOBILE_MENU = "mobile";
@@ -16,6 +17,8 @@ export function Navbar() {
   const downloadDialogRef = useRef<HTMLDialogElement>(null);
   const background = useBackgroundBehind(headerRef);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+
+  const isMobileMenuOpen = openMenu === MOBILE_MENU;
 
   const closeMenu = useCallback(() => setOpenMenu(null), []);
   const toggleMenu = (menu: string) =>
@@ -27,6 +30,7 @@ export function Navbar() {
   };
 
   useDismissibleMenu(headerRef, openMenu !== null, closeMenu);
+  useCloseOnDesktop(isMobileMenuOpen, closeMenu);
 
   return (
     <>
@@ -36,7 +40,11 @@ export function Navbar() {
       >
         {/* Equal side columns keep the menu centered on desktop. */}
         <div className="relative flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
-          <NavbarLogo background={background} onClick={closeMenu} />
+          {/* The open mobile menu puts a white background behind the logo. */}
+          <NavbarLogo
+            background={isMobileMenuOpen ? "light" : background}
+            onClick={closeMenu}
+          />
           <DesktopNavigation
             background={background}
             openMenu={openMenu}
@@ -50,7 +58,7 @@ export function Navbar() {
             />
           </div>
           <MobileNavigation
-            isOpen={openMenu === MOBILE_MENU}
+            isOpen={isMobileMenuOpen}
             onToggle={() => toggleMenu(MOBILE_MENU)}
             onClose={closeMenu}
             onDownload={openDownloadDialog}

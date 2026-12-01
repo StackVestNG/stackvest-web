@@ -1,16 +1,16 @@
 import { BrandMark } from "./brand-mark";
 
 const MARQUEE_PHRASES: readonly string[] = [
-  "Spend with ease",
-  "Save steadily",
+  "Send money with ease",
+  "Invest in stocks and ETFs",
   "Invest for your goals",
   "One simple app",
-  "Credit score",
-  "Calculate your taxes",
+  "Check your credit",
+  "Pay taxes with StackTax",
   "Pay bills on time",
-  "Track your spending",
+  "Make local transfers",
   "Build your wealth",
-  "Access financial insights",
+  "Receive money from abroad",
   "Plan for the future",
   "Manage your money",
   "Achieve financial freedom",

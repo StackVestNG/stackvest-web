@@ -8,7 +8,7 @@ export const FAQS: readonly Faq[] = [
   {
     question: "What is Stackvest?",
     answer:
-      "Stackvest is a mobile app that brings your everyday money tasks into one place: receiving money from abroad, sending money within Nigeria, paying bills and taxes, and checking your credit profile.",
+      "Stackvest is a mobile app that brings your everyday money tasks into one place: investing in stocks and ETFs, receiving money from abroad, sending money within Nigeria, paying bills and taxes, and checking your credit profile.",
   },
   {
     question: "Who is it for?",
@@ -28,6 +28,7 @@ export const FAQS: readonly Faq[] = [
   {
     question: "What can I do with Stackvest?",
     answer: [
+      "Invest in stocks and ETFs",
       "Receive money from abroad, paid out in naira",
       "Send money to any Nigerian bank account",
       "Pay electricity, airtime, data, cable TV and other bills",

@@ -1,12 +1,12 @@
 import { APP_DOWNLOAD_LABEL } from "@/config/app-download";
-import { NAV_FOCUS_RING } from "./styles";
 import type { Background } from "./use-background-behind";
 
-/** An inset ring looks like a border but doesn't change the button's size. */
-const BORDER: Record<Background, string> = {
-  light: "",
-  dark: "ring-1 ring-inset ring-white/40",
-  page: "dark:ring-1 dark:ring-inset dark:ring-white/40",
+/** A dark button on light backgrounds, and a light button on dark ones. */
+const COLORS: Record<Background, string> = {
+  light: "bg-footer text-white hover:bg-brand hover:text-brand-dark focus-visible:outline-brand-dark",
+  dark: "bg-white text-brand-dark hover:bg-brand focus-visible:outline-white",
+  // dark:hover: is needed because dark: styles override hover: styles.
+  page: "bg-footer text-white hover:bg-brand hover:text-brand-dark focus-visible:outline-brand-dark dark:bg-white dark:text-brand-dark dark:hover:bg-brand dark:focus-visible:outline-white",
 };
 
 interface DownloadButtonProps {
@@ -25,7 +25,7 @@ export function DownloadButton({
       type="button"
       aria-haspopup="dialog"
       onClick={onClick}
-      className={`inline-flex items-center rounded-full bg-footer px-5 py-3 transition duration-300 cursor-pointer justify-center whitespace-nowrap font-medium text-white hover:bg-brand hover:text-brand-dark md:text-sm lg:text-base ${BORDER[background]} ${className} ${NAV_FOCUS_RING}`}
+      className={`inline-flex items-center rounded-full px-5 py-3 transition duration-300 cursor-pointer justify-center whitespace-nowrap font-medium focus-visible:outline-2 focus-visible:outline-offset-2 md:text-sm lg:text-base ${COLORS[background]} ${className}`}
     >
       {APP_DOWNLOAD_LABEL}
     </button>

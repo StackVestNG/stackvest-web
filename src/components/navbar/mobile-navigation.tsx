@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { useRef } from "react";
-import { PRIMARY_LINK_GROUPS } from "@/config/site-navigation";
+import { PRIMARY_LINK_GROUPS, SERVICES } from "@/config/site-navigation";
 import { DownloadButton } from "./download-button";
+import { ServiceLink } from "./service-link";
 import { NAV_FOCUS_RING } from "./styles";
 
 const PANEL_ID = "mobile-menu";
@@ -48,32 +49,44 @@ export function MobileNavigation({
           <path d={isOpen ? "M6 6l12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16"} />
         </svg>
       </button>
+      {/* Full screen, but behind the logo and the menu button. Only the links
+          scroll, so the download button always stays in view. */}
       <nav
         id={PANEL_ID}
         aria-label="Mobile"
         hidden={!isOpen}
-        className="glass absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-3xl p-6 [--glass-opacity:85%]"
+        className="fixed inset-0 -z-10 flex flex-col bg-white pt-20"
       >
-        {PRIMARY_LINK_GROUPS.map(({ title, links }) => (
-          <div key={title} className="mb-6">
-            <h2 className="text-sm font-semibold text-brand-dark/70">{title}</h2>
-            <ul className="mt-1">
-              {links.map(({ label, href }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    prefetch={false}
-                    onClick={onClose}
-                    className={`-mx-3 block rounded-lg px-3 py-2.5 transition-colors hover:bg-brand/25 ${NAV_FOCUS_RING}`}
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <DownloadButton className="w-full" onClick={handleDownload} />
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-2">
+          {PRIMARY_LINK_GROUPS.map(({ title, links }) => (
+            <div key={title} className="mb-6">
+              <h2 className="text-sm font-semibold text-brand-dark/70">{title}</h2>
+              <ul className="mt-1">
+                {links === SERVICES
+                  ? SERVICES.map((service) => (
+                      <li key={service.href} className="-mx-3">
+                        <ServiceLink service={service} onClick={onClose} />
+                      </li>
+                    ))
+                  : links.map(({ label, href }) => (
+                      <li key={href}>
+                        <Link
+                          href={href}
+                          prefetch={false}
+                          onClick={onClose}
+                          className={`-mx-3 block rounded-lg px-3 py-2.5 transition-colors hover:bg-brand/25 ${NAV_FOCUS_RING}`}
+                        >
+                          {label}
+                        </Link>
+                      </li>
+                    ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="border-t border-brand-dark/10 p-4">
+          <DownloadButton className="w-full" onClick={handleDownload} />
+        </div>
       </nav>
     </div>
   );

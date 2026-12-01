@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { PRIMARY_LINK_GROUPS } from "@/config/site-navigation";
+import { PRIMARY_LINK_GROUPS, SERVICES } from "@/config/site-navigation";
+import { ServicesPanel } from "./services-panel";
 import { NAV_FOCUS_RING } from "./styles";
 import type { Background } from "./use-background-behind";
 
@@ -48,13 +49,15 @@ export function DesktopNavigation({
         aria-hidden="true"
         className={`absolute -inset-px -z-10 rounded-full border border-white/40 bg-white/10 backdrop-blur-md [@media(prefers-reduced-transparency:reduce)]:bg-(--menu-solid) ${solid}`}
       />
-      <ul className="flex items-center space-x-6 px-8 py-4">
+      <ul className="flex items-center space-x-7 px-8 lg:space-x-10 py-4">
         {PRIMARY_LINK_GROUPS.map(({ title, links }) => {
           const isOpen = openMenu === title;
+          const isServices = links === SERVICES;
           const panelId = `desktop-menu-${title.toLowerCase()}`;
 
           return (
-            <li key={title} className="relative">
+            // The services panel is positioned from the whole menu instead.
+            <li key={title} className={isServices ? undefined : "relative"}>
               <button
                 type="button"
                 aria-expanded={isOpen}
@@ -71,24 +74,32 @@ export function DesktopNavigation({
                   <path d="m4 6 4 4 4-4" />
                 </svg>
               </button>
-              <ul
-                id={panelId}
-                hidden={!isOpen}
-                className="glass absolute -left-3 top-full mt-7 w-56 rounded-2xl p-2 text-base text-brand-dark [--glass-opacity:85%]"
-              >
-                {links.map(({ label, href }) => (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      prefetch={false}
-                      onClick={onClose}
-                      className={`block rounded-lg px-4 py-3 transition-colors hover:bg-brand/25 ${NAV_FOCUS_RING}`}
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              {isServices ? (
+                <ServicesPanel
+                  id={panelId}
+                  isOpen={isOpen}
+                  onClose={onClose}
+                />
+              ) : (
+                <ul
+                  id={panelId}
+                  hidden={!isOpen}
+                  className="glass absolute -left-3 top-full mt-7 w-max min-w-56 rounded-2xl p-2 text-base text-brand-dark [--glass-opacity:85%]"
+                >
+                  {links.map(({ label, href }) => (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        prefetch={false}
+                        onClick={onClose}
+                        className={`block rounded-lg px-4 py-3 transition-colors hover:bg-brand/25 ${NAV_FOCUS_RING}`}
+                      >
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           );
         })}

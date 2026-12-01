@@ -1,13 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { StoreLinks } from "@/components/app-download/store-links";
-import { BrandIcon } from "@/components/brand-icon";
 import { BrandPattern } from "@/components/brand-pattern";
-import {
-  FOOTER_LINK_GROUPS,
-  LEGAL_DISCLOSURES,
-  SOCIAL_LINKS,
-} from "./footer-content";
+import { SocialLinks } from "@/components/social-links";
+import { FOOTER_LINK_GROUPS, LEGAL_DISCLOSURES } from "./footer-content";
 
 const FOCUS_RING =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-footer-accent";
@@ -31,19 +27,10 @@ function FooterBrand() {
       <p className="mt-6 text-sm text-footer-muted">
         © Copyright StackVest. All rights reserved.
       </p>
-      <ul className="mt-8 flex flex-wrap gap-3 max-md:justify-center">
-        {SOCIAL_LINKS.map(({ label, href, icon }) => (
-          <li key={icon}>
-            <a
-              href={href}
-              aria-label={`StackVest: ${label}`}
-              className={`flex size-11 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-footer-hover hover:text-footer ${FOCUS_RING}`}
-            >
-              <BrandIcon name={icon} />
-            </a>
-          </li>
-        ))}
-      </ul>
+      <SocialLinks
+        className="mt-8 max-md:justify-center"
+        linkClassName={`bg-white/10 hover:bg-footer-hover hover:text-footer ${FOCUS_RING}`}
+      />
       <StoreLinks
         className="mt-8 max-md:justify-center"
         linkClassName={`border-white/20 bg-white/10 hover:border-footer-hover hover:bg-footer-hover hover:text-footer ${FOCUS_RING}`}
@@ -56,10 +43,11 @@ function FooterNavigation() {
   return (
     <nav
       aria-label="Footer"
-      className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4 lg:flex lg:justify-end lg:gap-x-12 xl:gap-x-16"
+      className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4 lg:flex lg:justify-end lg:gap-x-8 xl:gap-x-12"
     >
       {FOOTER_LINK_GROUPS.map(({ title, links }) => (
-        <div key={title}>
+        // Only the first column, which has the longest links, can wrap on desktop.
+        <div key={title} className="lg:not-first:shrink-0">
           <h2 className="font-semibold text-footer-muted">{title}</h2>
           <ul className="mt-6 space-y-3">
             {links.map(({ label, href }) => (

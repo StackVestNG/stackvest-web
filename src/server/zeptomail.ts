@@ -1,14 +1,25 @@
 import "server-only";
 
 const REQUEST_TIMEOUT_MS = 10_000;
+/** Files make the request bigger, so it can take longer. */
+const ATTACHMENTS_TIMEOUT_MS = 30_000;
 const TOKEN_PREFIX = "Zoho-enczapikey";
 
-interface Email {
+export interface EmailAttachment {
+  readonly name: string;
+  readonly mimeType: string;
+  /** The file as base64. */
+  readonly content: string;
+}
+
+export interface Email {
   readonly from: string;
   readonly to: string;
+  /** Leave this empty if the visitor didn't give an email address. */
   readonly replyTo: string;
   readonly subject: string;
   readonly text: string;
+  readonly attachments?: readonly EmailAttachment[];
 }
 
 function getSettings() {
@@ -29,7 +40,14 @@ function getSettings() {
 }
 
 /** Sends a plain text email with ZeptoMail (now called Zoho CPaaS). */
-export async function sendEmail({ from, to, replyTo, subject, text }: Email) {
+export async function sendEmail({
+  from,
+  to,
+  replyTo,
+  subject,
+  text,
+  attachments = [],
+}: Email) {
   const { url, token } = getSettings();
   const response = await fetch(url, {
     method: "POST",
@@ -41,14 +59,23 @@ export async function sendEmail({ from, to, replyTo, subject, text }: Email) {
     body: JSON.stringify({
       from: { address: from, name: "Stackvest website" },
       to: [{ email_address: { address: to } }],
-      reply_to: [{ address: replyTo }],
+      ...(replyTo && { reply_to: [{ address: replyTo }] }),
       subject,
       textbody: text,
+      ...(attachments.length > 0 && {
+        attachments: attachments.map(({ name, mimeType, content }) => ({
+          name,
+          mime_type: mimeType,
+          content,
+        })),
+      }),
     }),
     cache: "no-store",
     // Don't send the message on to a different address.
     redirect: "error",
-    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    signal: AbortSignal.timeout(
+      attachments.length > 0 ? ATTACHMENTS_TIMEOUT_MS : REQUEST_TIMEOUT_MS,
+    ),
   });
 
   if (!response.ok) {

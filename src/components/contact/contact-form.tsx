@@ -1,24 +1,21 @@
 "use client";
 
-import {
-  useEffect,
-  useState,
-  useTransition,
-  type ChangeEvent,
-  type SubmitEvent,
-} from "react";
-import { toast } from "sonner";
+import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import { sendContactMessage } from "@/app/contact/actions";
+import { rejectBlank, type FieldElement } from "@/components/form/reject-blank";
+import { SubmitButton } from "@/components/form/submit-button";
+import { useFormSubmission } from "@/components/form/use-form-submission";
 import {
-  CONTACT_TOPICS,
   EMAIL_MAX_LENGTH,
   EMAIL_PATTERN,
   MESSAGE_MAX_LENGTH,
+} from "@/lib/forms";
+import {
+  CONTACT_TOPICS,
   NAME_MAX_LENGTH,
   PHONE_MAX_LENGTH,
   PHONE_PATTERN,
   type ContactMessage,
-  type ContactResult,
 } from "./contact-message";
 import { FloatingLabel } from "./floating-label";
 import { FIELD } from "./styles";
@@ -32,40 +29,6 @@ const EMPTY_MESSAGE: ContactMessage = {
   message: "",
 };
 
-const SUCCESS_DURATION_MS = 8000;
-
-const ERROR_TEXT: Record<Exclude<ContactResult, "sent">, string> = {
-  invalid: "Please check your details and try again.",
-  "rate-limited":
-    "We can’t accept more messages right now. Please try again in 10 minutes.",
-  failed: "We couldn’t confirm that your message was sent. Please try again.",
-};
-
-function showResult(result: ContactResult, recipient: string) {
-  if (result === "sent") {
-    toast.success("Thanks for your message", {
-      description: "It’s on its way to our team.",
-      duration: SUCCESS_DURATION_MS,
-    });
-    return;
-  }
-
-  toast.error(ERROR_TEXT[result], {
-    description: `You can also email ${recipient}.`,
-    // Stays open so visitors have time to copy the email address.
-    duration: Infinity,
-  });
-}
-
-type FieldElement = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-
-/** Stops a required field from being filled with only spaces. */
-function rejectBlank(field: FieldElement) {
-  const isBlank =
-    field.required && field.value !== "" && field.value.trim() === "";
-  field.setCustomValidity(isBlank ? "Please fill out this field." : "");
-}
-
 interface ContactFormProps {
   /** Shown if a message can't be sent or JavaScript is off. */
   readonly recipient: string;
@@ -78,16 +41,10 @@ interface ContactFormProps {
  */
 export function ContactForm({ recipient }: ContactFormProps) {
   const [values, setValues] = useState(EMPTY_MESSAGE);
-  const [isSending, startSending] = useTransition();
-
-  // Next.js keeps the visitor's draft when they leave this page. Close any
-  // notifications, so they don't follow the visitor to other pages.
-  useEffect(
-    () => () => {
-      toast.dismiss();
-    },
-    [],
-  );
+  const { isSending, submit } = useFormSubmission({
+    recipient,
+    successTitle: "Thanks for your message",
+  });
 
   const updateField =
     (field: keyof ContactMessage) => (event: ChangeEvent<FieldElement>) => {
@@ -98,26 +55,13 @@ export function ContactForm({ recipient }: ContactFormProps) {
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (isSending) return;
-
-    toast.dismiss();
-    startSending(async () => {
-      let result: ContactResult = "failed";
-      try {
-        result = await sendContactMessage(values);
-      } catch (error) {
-        // For example, the connection dropped or the site was just updated.
-        console.error("Contact form request failed:", error);
-      }
-
-      showResult(result, recipient);
-      if (result !== "sent") return;
-
-      startSending(() => {
+    submit(
+      () => sendContactMessage(values),
+      () => {
         // Keep anything the visitor typed while the message was sending.
         setValues((current) => (current === values ? EMPTY_MESSAGE : current));
-      });
-    });
+      },
+    );
   };
 
   return (
@@ -210,14 +154,11 @@ export function ContactForm({ recipient }: ContactFormProps) {
           />
           <FloatingLabel htmlFor="contact-message">Message</FloatingLabel>
         </div>
-        {/* Not disabled while sending, so keyboard users keep their place. */}
-        <button
-          type="submit"
-          aria-disabled={isSending}
-          className="w-full cursor-pointer rounded-full bg-footer px-5 py-3 font-medium text-white transition duration-300 hover:bg-brand hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark aria-disabled:pointer-events-none aria-disabled:opacity-60 sm:w-auto"
-        >
-          {isSending ? "Sending…" : "Send message"}
-        </button>
+        <SubmitButton
+          label="Send message"
+          isSending={isSending}
+          className="sm:w-auto"
+        />
       </div>
       <noscript>
         <p className="mt-4">

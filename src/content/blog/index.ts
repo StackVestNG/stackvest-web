@@ -1,6 +1,7 @@
 import { READING_YOUR_CREDIT_REPORT } from "./posts/reading-your-credit-report";
 import { RECEIVING_MONEY_FROM_ABROAD } from "./posts/receiving-money-from-abroad";
 import { STOCKS_VS_ETFS } from "./posts/stocks-vs-etfs";
+import { BLOG_SLUGS } from "./slugs";
 import type { BlogPost, BlogPostSummary } from "./types";
 
 /** To add a post, create a file in ./posts and list it here. */
@@ -15,11 +16,18 @@ export const BLOG_POSTS: readonly BlogPost[] = [...POSTS].sort((a, b) =>
   b.publishedOn.localeCompare(a.publishedOn),
 );
 
+const missingSlugs = POSTS.filter(({ slug }) => !BLOG_SLUGS.includes(slug));
+if (missingSlugs.length > 0 || BLOG_SLUGS.length !== POSTS.length) {
+  throw new Error(
+    "src/content/blog/slugs.ts doesn't match the posts. Add or remove the post's slug there too.",
+  );
+}
+
 export function getPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((post) => post.slug === slug);
 }
 
-/** Drops the body, which the browser doesn't need for the list. */
+/** Drops the article text, which the browser doesn't need for the list. */
 export function toSummary(post: BlogPost): BlogPostSummary {
   const {
     slug,
@@ -42,4 +50,9 @@ export function toSummary(post: BlogPost): BlogPostSummary {
 }
 
 export { formatPostDate } from "./format";
-export type { BlogCategory, BlogPost, BlogPostSummary } from "./types";
+export type {
+  BlogCategory,
+  BlogPost,
+  BlogPostSummary,
+  BlogSection,
+} from "./types";

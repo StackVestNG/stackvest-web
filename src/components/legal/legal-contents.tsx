@@ -2,7 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { useActiveSection } from "./use-active-section";
+import { useActiveSection } from "@/components/use-active-section";
 
 export interface ContentsItem {
   readonly id: string;

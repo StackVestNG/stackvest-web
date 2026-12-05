@@ -1,20 +1,30 @@
+import Image from "next/image";
+
 interface BlogHeroProps {
   readonly eyebrow: string;
   readonly title: string;
   readonly description: string;
 }
 
-/** Soft green light over the dark brand green. */
-const GLOW =
-  "bg-[radial-gradient(ellipse_at_15%_20%,rgb(139_197_61/0.35),transparent_55%),radial-gradient(ellipse_at_85%_85%,rgb(139_197_61/0.28),transparent_50%),radial-gradient(ellipse_at_60%_40%,rgb(226_240_204/0.08),transparent_40%)]";
+/** A decorative photo, under a brand green overlay so the text stays readable. */
+const HERO_IMAGE = "/blog-hero.jpg";
 
 /** A full-width hero behind the navbar. */
 export function BlogHero({ eyebrow, title, description }: BlogHeroProps) {
   return (
     <header
       data-background="dark"
-      className={`bg-footer px-6 pb-24 pt-40 text-center text-white md:pb-32 md:pt-52 ${GLOW}`}
+      className="relative isolate overflow-hidden bg-footer px-6 pb-24 pt-40 text-center text-white md:pb-32 md:pt-52"
     >
+      <Image
+        src={HERO_IMAGE}
+        alt=""
+        fill
+        sizes="100vw"
+        priority
+        className="-z-20 object-cover object-[center_30%]"
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-footer/75" />
       <p className="text-sm font-semibold uppercase tracking-widest text-brand">
         {eyebrow}
       </p>

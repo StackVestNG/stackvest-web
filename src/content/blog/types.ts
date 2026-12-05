@@ -22,6 +22,15 @@ export interface BlogPostSummary {
   readonly image?: { readonly src: string; readonly alt: string };
 }
 
+export interface BlogSection {
+  /** Used in links to this section, so avoid changing it once published. */
+  readonly id: string;
+  readonly title: string;
+  readonly content: ReactNode;
+}
+
 export interface BlogPost extends BlogPostSummary {
-  readonly body: ReactNode;
+  /** The opening paragraphs, before the first section. */
+  readonly intro: ReactNode;
+  readonly sections: readonly BlogSection[];
 }

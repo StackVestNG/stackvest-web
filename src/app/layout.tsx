@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Geist_Mono } from "next/font/google";
-import { Footer } from "@/components/footer/footer";
-import { Marquee } from "@/components/marquee";
-import { Navbar } from "@/components/navbar/navbar";
 import { Notifications } from "@/components/notifications";
 import {
   SITE_DESCRIPTION,
@@ -92,10 +89,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, "\\u003c"),
           }}
         />
-        <Navbar />
         {children}
-        <Marquee />
-        <Footer />
         <Notifications />
       </body>
     </html>

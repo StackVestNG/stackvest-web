@@ -4,7 +4,7 @@ import { FeedbackHeading } from "@/components/feedback/feedback-heading";
 import { CONTACT_EMAIL } from "@/config/contact";
 
 export const metadata: Metadata = {
-  title: "Share feedback | StackVest",
+  title: "Share feedback",
   description:
     "Tell us what you like about StackVest and what we could do better.",
   alternates: { canonical: "/feedback" },

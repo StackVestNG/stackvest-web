@@ -6,16 +6,12 @@ import { SocialLinks } from "@/components/social-links";
 import { CONTACT_EMAIL } from "@/config/contact";
 
 export const metadata: Metadata = {
-  title: "Contact us | StackVest",
+  title: "Contact us",
   description:
     "Contact StackVest with a question, or find quick answers in our FAQ.",
   alternates: { canonical: "/contact" },
 };
 
-/**
- * Carter Bridge, Lagos, by Ben Iwara on Pexels:
- * https://www.pexels.com/photo/aerial-view-of-the-carter-bridge-connecting-lagos-island-to-the-mainland-22681398/
- */
 const HERO_IMAGE = "/contact-hero.jpg";
 
 const LINK =
@@ -25,7 +21,10 @@ function ContactOptions() {
   return (
     <div className="space-y-10">
       <section aria-labelledby="contact-email">
-        <h2 id="contact-email" className="text-2xl font-semibold tracking-tight">
+        <h2
+          id="contact-email"
+          className="text-2xl font-semibold tracking-tight"
+        >
           Email us
         </h2>
         <p className="mt-3 text-brand-dark/80">
@@ -47,12 +46,13 @@ function ContactOptions() {
         </Link>
       </section>
       <section aria-labelledby="contact-social">
-        <h2 id="contact-social" className="text-2xl font-semibold tracking-tight">
+        <h2
+          id="contact-social"
+          className="text-2xl font-semibold tracking-tight"
+        >
           Follow us
         </h2>
-        <p className="mt-3 text-brand-dark/80">
-          Find us on social media.
-        </p>
+        <p className="mt-3 text-brand-dark/80">Find us on social media.</p>
         <SocialLinks
           className="mt-4"
           linkClassName="bg-brand-pale hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark"

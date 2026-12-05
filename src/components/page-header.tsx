@@ -8,17 +8,24 @@ interface PageHeaderProps {
   readonly description: string;
   /** A decorative photo, shown under a dark overlay with white text. */
   readonly backgroundImage?: string;
+  /** Fills the whole screen, with the text centered. */
+  readonly isFullHeight?: boolean;
 }
 
 export function PageHeader({
   title,
   description,
   backgroundImage,
+  isFullHeight = false,
 }: PageHeaderProps) {
+  const height = isFullHeight
+    ? "flex min-h-svh flex-col items-center justify-center"
+    : "";
+
   return (
     <header
       data-background={backgroundImage ? "dark" : "light"}
-      className={`relative isolate overflow-hidden text-center ${SPACING} ${backgroundImage ? "bg-black text-white" : "bg-brand-mist"}`}
+      className={`relative isolate overflow-hidden text-center ${SPACING} ${height} ${backgroundImage ? "bg-black text-white" : "bg-brand-mist"}`}
     >
       {backgroundImage && (
         <>

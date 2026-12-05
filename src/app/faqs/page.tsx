@@ -4,7 +4,7 @@ import { FaqItem } from "@/components/faq/faq-item";
 import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = {
-  title: "Frequently asked questions | StackVest",
+  title: "Frequently asked questions",
   description:
     "Answers to common questions about the StackVest app, including investing, money transfers, bills, taxes, credit profiles and fees.",
   alternates: { canonical: "/faqs" },

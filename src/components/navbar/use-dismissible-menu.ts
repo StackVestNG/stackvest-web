@@ -10,7 +10,10 @@ export function useDismissibleMenu(
     if (!isOpen) return;
 
     const dismissOutside = (event: Event) => {
-      if (event.target instanceof Node && !containerRef.current?.contains(event.target)) {
+      if (
+        event.target instanceof Node &&
+        !containerRef.current?.contains(event.target)
+      ) {
         onDismiss();
       }
     };

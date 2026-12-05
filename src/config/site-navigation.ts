@@ -3,23 +3,31 @@ export interface SiteLink {
   readonly href: string;
 }
 
-export interface SiteLinkGroup {
-  readonly title: string;
-  readonly links: readonly SiteLink[];
+export type ServiceIconName =
+  "investing" | "credit" | "tax" | "bills" | "send" | "international";
+
+export type NavIconName = ServiceIconName | "about" | "blog" | "careers";
+
+/** A link shown with an icon and a short description in the menus. */
+export interface DetailedLink extends SiteLink {
+  readonly description: string;
+  readonly icon: NavIconName;
 }
 
-export type ServiceIconName =
-  | "investing"
-  | "credit"
-  | "tax"
-  | "bills"
-  | "send"
-  | "international";
-
-export interface Service extends SiteLink {
-  /** Shown in the desktop Products dropdown. */
-  readonly description: string;
+export interface Service extends DetailedLink {
   readonly icon: ServiceIconName;
+}
+
+export interface SiteLinkGroup {
+  readonly title: string;
+  readonly links: readonly SiteLink[] | readonly DetailedLink[];
+}
+
+/** True when every link in a group has an icon and a description. */
+export function hasDetails(
+  links: SiteLinkGroup["links"],
+): links is readonly DetailedLink[] {
+  return links.every((link) => "description" in link);
 }
 
 /** Used for the Products links and the contact form topics. */
@@ -62,6 +70,27 @@ export const SERVICES: readonly Service[] = [
   },
 ];
 
+export const COMPANY_LINKS: readonly DetailedLink[] = [
+  {
+    label: "About us",
+    description: "Our mission and what we stand for.",
+    href: "/about",
+    icon: "about",
+  },
+  {
+    label: "Blog",
+    description: "News, guides and money tips.",
+    href: "/blog",
+    icon: "blog",
+  },
+  {
+    label: "Careers",
+    description: "Join the team building StackVest.",
+    href: "/careers",
+    icon: "careers",
+  },
+];
+
 /** Link groups shared by the navbar and footer. */
 export const PRIMARY_LINK_GROUPS: readonly SiteLinkGroup[] = [
   {
@@ -70,13 +99,7 @@ export const PRIMARY_LINK_GROUPS: readonly SiteLinkGroup[] = [
   },
   {
     title: "Company",
-    links: [
-      { label: "About us", href: "/about" },
-      { label: "How it works", href: "/how-it-works" },
-      { label: "Pricing", href: "/pricing" },
-      { label: "Blog", href: "/blog" },
-      { label: "Careers", href: "/careers" },
-    ],
+    links: COMPANY_LINKS,
   },
   {
     title: "Support",

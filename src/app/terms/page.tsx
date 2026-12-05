@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/legal-page";
 import { TERMS_SECTIONS } from "@/components/legal/terms-sections";
-import { IS_LEGAL_DRAFT } from "@/config/legal";
+import { canIndexLegalPage } from "@/config/legal";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | StackVest",
-  description:
-    "The terms for using the StackVest website, including its forms and content.",
+  title: "Terms & Conditions",
+  description: "The terms for using the StackVest website, app and services.",
   alternates: { canonical: "/terms" },
-  robots: { index: !IS_LEGAL_DRAFT },
+  robots: { index: canIndexLegalPage("terms") },
 };
 
 export default function TermsPage() {
   return (
     <LegalPage
+      page="terms"
       title="Terms & Conditions"
-      description="The rules for using the StackVest website."
+      description="The agreement between you and StackVest for our website, app and services."
       sections={TERMS_SECTIONS}
     />
   );

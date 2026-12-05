@@ -1,0 +1,45 @@
+import { READING_YOUR_CREDIT_REPORT } from "./posts/reading-your-credit-report";
+import { RECEIVING_MONEY_FROM_ABROAD } from "./posts/receiving-money-from-abroad";
+import { STOCKS_VS_ETFS } from "./posts/stocks-vs-etfs";
+import type { BlogPost, BlogPostSummary } from "./types";
+
+/** To add a post, create a file in ./posts and list it here. */
+const POSTS: readonly BlogPost[] = [
+  STOCKS_VS_ETFS,
+  READING_YOUR_CREDIT_REPORT,
+  RECEIVING_MONEY_FROM_ABROAD,
+];
+
+/** Newest first. Posts published on the same day keep the order above. */
+export const BLOG_POSTS: readonly BlogPost[] = [...POSTS].sort((a, b) =>
+  b.publishedOn.localeCompare(a.publishedOn),
+);
+
+export function getPost(slug: string): BlogPost | undefined {
+  return BLOG_POSTS.find((post) => post.slug === slug);
+}
+
+/** Drops the body, which the browser doesn't need for the list. */
+export function toSummary(post: BlogPost): BlogPostSummary {
+  const {
+    slug,
+    title,
+    description,
+    category,
+    publishedOn,
+    readingMinutes,
+    image,
+  } = post;
+  return {
+    slug,
+    title,
+    description,
+    category,
+    publishedOn,
+    readingMinutes,
+    image,
+  };
+}
+
+export { formatPostDate } from "./format";
+export type { BlogCategory, BlogPost, BlogPostSummary } from "./types";

@@ -4,7 +4,7 @@ import { ProblemForm } from "@/components/feedback/problem-form";
 import { CONTACT_EMAIL } from "@/config/contact";
 
 export const metadata: Metadata = {
-  title: "Report a problem | StackVest",
+  title: "Report a problem",
   description:
     "Tell StackVest about a problem with a payment, your account or the app.",
   alternates: { canonical: "/feedback/report-a-problem" },

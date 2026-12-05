@@ -1,33 +1,39 @@
 import {
+  BriefcaseBusiness,
+  Building2,
   ChartNoAxesCombined,
   Gauge,
   Globe,
+  Newspaper,
   ReceiptText,
   Send,
   Zap,
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
-import type { Service, ServiceIconName } from "@/config/site-navigation";
+import type { DetailedLink, NavIconName } from "@/config/site-navigation";
 
-const ICONS: Record<ServiceIconName, LucideIcon> = {
+export const NAV_ICONS: Record<NavIconName, LucideIcon> = {
   investing: ChartNoAxesCombined,
   credit: Gauge,
   tax: ReceiptText,
   bills: Zap,
   send: Send,
   international: Globe,
+  about: Building2,
+  blog: Newspaper,
+  careers: BriefcaseBusiness,
 };
 
-interface ServiceLinkProps {
-  readonly service: Service;
+interface DetailedLinkProps {
+  readonly link: DetailedLink;
   readonly onClick: () => void;
 }
 
-/** A service's icon, name and description, for the desktop and mobile menus. */
-export function ServiceLink({ service, onClick }: ServiceLinkProps) {
-  const { label, description, href, icon } = service;
-  const Icon = ICONS[icon];
+/** A link's icon, name and description, for the desktop and mobile menus. */
+export function DetailedNavLink({ link, onClick }: DetailedLinkProps) {
+  const { label, description, href, icon } = link;
+  const Icon = NAV_ICONS[icon];
 
   return (
     <Link

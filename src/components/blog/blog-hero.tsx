@@ -6,7 +6,7 @@ interface BlogHeroProps {
   readonly description: string;
 }
 
-/** A decorative photo, under a brand green overlay so the text stays readable. */
+/** A decorative photo, under a black overlay so the text stays readable. */
 const HERO_IMAGE = "/blog-hero.jpg";
 
 /** A full-width hero behind the navbar. */
@@ -14,7 +14,7 @@ export function BlogHero({ eyebrow, title, description }: BlogHeroProps) {
   return (
     <header
       data-background="dark"
-      className="relative isolate overflow-hidden bg-footer px-6 pb-24 pt-40 text-center text-white md:pb-32 md:pt-52"
+      className="relative isolate overflow-hidden bg-black px-6 pb-24 pt-40 text-center text-white md:pb-32 md:pt-52"
     >
       <Image
         src={HERO_IMAGE}
@@ -24,7 +24,7 @@ export function BlogHero({ eyebrow, title, description }: BlogHeroProps) {
         priority
         className="-z-20 object-cover object-[center_30%]"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-footer/75" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/60" />
       <p className="text-sm font-semibold uppercase tracking-widest text-brand">
         {eyebrow}
       </p>

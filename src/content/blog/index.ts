@@ -1,6 +1,9 @@
 import { READING_YOUR_CREDIT_REPORT } from "./posts/reading-your-credit-report";
 import { RECEIVING_MONEY_FROM_ABROAD } from "./posts/receiving-money-from-abroad";
 import { STOCKS_VS_ETFS } from "./posts/stocks-vs-etfs";
+import { BUILDING_AN_EMERGENCY_FUND } from "./posts/building-an-emergency-fund";
+import { PAYING_BILLS_ON_TIME } from "./posts/paying-bills-on-time";
+import { TAX_BASICS_FOR_FREELANCERS } from "./posts/tax-basics-for-freelancers";
 import { BLOG_SLUGS } from "./slugs";
 import type { BlogPost, BlogPostSummary } from "./types";
 
@@ -9,6 +12,9 @@ const POSTS: readonly BlogPost[] = [
   STOCKS_VS_ETFS,
   READING_YOUR_CREDIT_REPORT,
   RECEIVING_MONEY_FROM_ABROAD,
+  PAYING_BILLS_ON_TIME,
+  TAX_BASICS_FOR_FREELANCERS,
+  BUILDING_AN_EMERGENCY_FUND,
 ];
 
 /** Newest first. Posts published on the same day keep the order above. */

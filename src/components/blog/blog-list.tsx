@@ -24,7 +24,7 @@ export function BlogList({ posts }: BlogListProps) {
       : posts.filter((post) => post.category.label === selected);
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-16 md:py-24 lg:px-8">
+    <div className="mx-auto max-w-7xl px-6 pb-24 pt-16 md:pb-36 md:pt-24 lg:px-8">
       {categories.length > 2 && (
         <div
           role="group"

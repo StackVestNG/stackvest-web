@@ -2,17 +2,19 @@ import type { MetadataRoute } from "next";
 import { canIndexLegalPage, type LegalPageName } from "@/config/legal";
 import { SITE_URL } from "@/config/site";
 import { BLOG_POSTS } from "@/content/blog";
+import { ROLES } from "@/content/careers/roles";
 
 interface SitemapPage {
   readonly path: string;
   readonly priority: number;
 }
 
-/** Only pages that exist. Add the service pages and Careers once built. */
+/** Only pages that exist. Add the service pages once built. */
 const PAGES: readonly SitemapPage[] = [
   { path: "/", priority: 1 },
   { path: "/about", priority: 0.8 },
   { path: "/blog", priority: 0.7 },
+  { path: "/careers", priority: 0.6 },
   { path: "/faqs", priority: 0.7 },
   { path: "/contact", priority: 0.6 },
   { path: "/feedback", priority: 0.4 },
@@ -33,7 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...PAGES, ...posts, ...legal].map(({ path, priority }) => ({
+  const roles = ROLES.map(({ slug }) => ({
+    path: `/careers/${slug}`,
+    priority: 0.5,
+  }));
+
+  return [...PAGES, ...posts, ...roles, ...legal].map(({ path, priority }) => ({
     url: `${SITE_URL}${path === "/" ? "" : path}`,
     priority,
   }));

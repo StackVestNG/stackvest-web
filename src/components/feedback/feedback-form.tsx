@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type SubmitEvent } from "react";
-import { sendFeedback } from "@/app/feedback/actions";
+import { sendFeedback } from "@/app/(site)/feedback/actions";
 import { SubmitButton } from "@/components/form/submit-button";
 import { useFormSubmission } from "@/components/form/use-form-submission";
 import { MESSAGE_MAX_LENGTH } from "@/lib/forms";

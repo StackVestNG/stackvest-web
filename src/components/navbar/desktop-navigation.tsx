@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { PRIMARY_LINK_GROUPS, SERVICES } from "@/config/site-navigation";
-import { ServicesPanel } from "./services-panel";
+import { hasDetails, PRIMARY_LINK_GROUPS } from "@/config/site-navigation";
+import { DetailedLinksPanel } from "./detailed-links-panel";
 import { NAV_FOCUS_RING } from "./styles";
 import type { Background } from "./use-background-behind";
+import { useHoverMenu } from "./use-hover-menu";
 
 /** The solid color replaces the glass when reduced transparency is on. */
 const MENU_COLORS: Record<
@@ -26,6 +27,7 @@ const MENU_COLORS: Record<
 interface DesktopNavigationProps {
   readonly background: Background;
   readonly openMenu: string | null;
+  readonly onOpen: (menu: string) => void;
   readonly onToggle: (menu: string) => void;
   readonly onClose: () => void;
 }
@@ -33,10 +35,16 @@ interface DesktopNavigationProps {
 export function DesktopNavigation({
   background,
   openMenu,
+  onOpen,
   onToggle,
   onClose,
 }: DesktopNavigationProps) {
   const { text, solid } = MENU_COLORS[background];
+  const { itemHandlers, buttonHandlers } = useHoverMenu(
+    onOpen,
+    onToggle,
+    onClose,
+  );
 
   return (
     <nav
@@ -52,17 +60,21 @@ export function DesktopNavigation({
       <ul className="flex items-center space-x-7 px-8 lg:space-x-10 py-4">
         {PRIMARY_LINK_GROUPS.map(({ title, links }) => {
           const isOpen = openMenu === title;
-          const isServices = links === SERVICES;
+          const isDetailed = hasDetails(links);
           const panelId = `desktop-menu-${title.toLowerCase()}`;
 
           return (
-            // The services panel is positioned from the whole menu instead.
-            <li key={title} className={isServices ? undefined : "relative"}>
+            // Detailed panels are positioned from the whole menu instead.
+            <li
+              key={title}
+              className={isDetailed ? undefined : "relative"}
+              {...itemHandlers(title)}
+            >
               <button
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                onClick={() => onToggle(title)}
+                {...buttonHandlers(title)}
                 className="-mx-3 -my-2 flex cursor-pointer items-center gap-2 rounded-full px-3 py-2 font-medium transition-colors hover:bg-brand-mist hover:text-brand-dark focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current aria-expanded:bg-brand-mist aria-expanded:text-brand-dark"
               >
                 {title}
@@ -74,9 +86,10 @@ export function DesktopNavigation({
                   <path d="m4 6 4 4 4-4" />
                 </svg>
               </button>
-              {isServices ? (
-                <ServicesPanel
+              {hasDetails(links) ? (
+                <DetailedLinksPanel
                   id={panelId}
+                  links={links}
                   isOpen={isOpen}
                   onClose={onClose}
                 />
@@ -84,7 +97,7 @@ export function DesktopNavigation({
                 <ul
                   id={panelId}
                   hidden={!isOpen}
-                  className="glass absolute -left-3 top-full mt-7 w-max min-w-56 rounded-2xl p-2 text-base text-brand-dark [--glass-opacity:85%]"
+                  className="glass absolute -left-3 top-full mt-7 w-max before:absolute before:inset-x-0 before:-top-7 before:h-7 min-w-56 rounded-2xl p-2 text-base text-brand-dark [--glass-opacity:85%]"
                 >
                   {links.map(({ label, href }) => (
                     <li key={href}>

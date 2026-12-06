@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AppDownloadDialog } from "@/components/app-download/app-download-dialog";
+import { OPEN_APP_DOWNLOAD_EVENT } from "@/components/app-download/open-app-download";
 import { DesktopNavigation } from "./desktop-navigation";
 import { DownloadButton } from "./download-button";
 import { MobileNavigation } from "./mobile-navigation";
@@ -24,10 +25,17 @@ export function Navbar() {
   const toggleMenu = (menu: string) =>
     setOpenMenu((current) => (current === menu ? null : menu));
 
-  const openDownloadDialog = () => {
+  const openDownloadDialog = useCallback(() => {
     closeMenu();
     downloadDialogRef.current?.showModal();
-  };
+  }, [closeMenu]);
+
+  // Lets download buttons elsewhere on the page open the same pop-up.
+  useEffect(() => {
+    window.addEventListener(OPEN_APP_DOWNLOAD_EVENT, openDownloadDialog);
+    return () =>
+      window.removeEventListener(OPEN_APP_DOWNLOAD_EVENT, openDownloadDialog);
+  }, [openDownloadDialog]);
 
   useDismissibleMenu(headerRef, openMenu !== null, closeMenu);
   useCloseOnDesktop(isMobileMenuOpen, closeMenu);
@@ -48,6 +56,7 @@ export function Navbar() {
           <DesktopNavigation
             background={background}
             openMenu={openMenu}
+            onOpen={setOpenMenu}
             onToggle={toggleMenu}
             onClose={closeMenu}
           />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ChangeEvent, type SubmitEvent } from "react";
-import { sendContactMessage } from "@/app/contact/actions";
+import { sendContactMessage } from "@/app/(site)/contact/actions";
 import { rejectBlank, type FieldElement } from "@/components/form/reject-blank";
 import { SubmitButton } from "@/components/form/submit-button";
 import { useFormSubmission } from "@/components/form/use-form-submission";

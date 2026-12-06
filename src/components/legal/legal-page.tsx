@@ -1,6 +1,12 @@
 import type { ReactNode } from "react";
 import { PageHeader } from "@/components/page-header";
-import { IS_LEGAL_DRAFT, LEGAL_DETAILS } from "@/config/legal";
+import { PROSE } from "@/components/prose";
+import {
+  LEGAL_APPROVALS,
+  LEGAL_DETAILS,
+  type LegalPageName,
+} from "@/config/legal";
+import { LegalContents } from "./legal-contents";
 
 export interface LegalSection {
   /** Used in links to this section, so avoid changing it. */
@@ -10,51 +16,36 @@ export interface LegalSection {
 }
 
 /** Styles the plain paragraphs, lists and links in each section. */
-const CONTENT =
-  "mt-4 space-y-4 leading-relaxed text-brand-dark/80 wrap-anywhere [&_a]:rounded-sm [&_a]:font-medium [&_a]:text-brand-dark [&_a]:underline [&_a]:decoration-brand [&_a]:decoration-2 [&_a]:underline-offset-4 [&_a:hover]:decoration-brand-dark [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-brand-dark [&_strong]:font-semibold [&_strong]:text-brand-dark [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_li]:marker:text-brand";
-
-function Contents({ sections }: Pick<LegalPageProps, "sections">) {
-  return (
-    <nav
-      aria-labelledby="legal-contents"
-      className="lg:sticky lg:top-28 lg:max-h-[calc(100dvh-9rem)] lg:self-start lg:overflow-y-auto"
-    >
-      <h2 id="legal-contents" className="font-semibold">
-        On this page
-      </h2>
-      <ol className="mt-3">
-        {sections.map(({ id, title }) => (
-          <li key={id}>
-            <a
-              href={`#${id}`}
-              className="block rounded-lg px-3 py-2 text-brand-dark/80 transition-colors hover:bg-brand-mist hover:text-brand-dark focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-dark"
-            >
-              {title}
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
+const CONTENT = `mt-4 ${PROSE}`;
 
 interface LegalPageProps {
+  /** Pages a lawyer hasn’t approved yet show a draft notice. */
+  readonly page: LegalPageName;
   readonly title: string;
   readonly description: string;
   readonly sections: readonly LegalSection[];
 }
 
-export function LegalPage({ title, description, sections }: LegalPageProps) {
+export function LegalPage({
+  page,
+  title,
+  description,
+  sections,
+}: LegalPageProps) {
+  const isDraft = !LEGAL_APPROVALS[page];
+
   return (
     <main
       data-background="light"
       className="flex-1 bg-white font-sans text-brand-dark"
     >
       <PageHeader title={title} description={description} />
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:py-24 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
-        <Contents sections={sections} />
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:py-24 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16">
+        <LegalContents
+          items={sections.map(({ id, title }) => ({ id, title }))}
+        />
         <div className="min-w-0 max-w-3xl">
-          {IS_LEGAL_DRAFT && (
+          {isDraft && (
             <p className="mb-8 rounded-2xl border border-brand-dark/50 bg-brand-mist p-5">
               <strong className="font-semibold">Draft:</strong> this page isn’t
               final or in effect yet. Details in [square brackets] still need to

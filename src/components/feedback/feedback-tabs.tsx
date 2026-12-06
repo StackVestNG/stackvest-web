@@ -14,14 +14,14 @@ export function FeedbackTabs() {
 
   return (
     <nav aria-label="Feedback options" className="flex justify-center">
-      <ul className="flex gap-1 rounded-full bg-brand-pale p-1.5">
+      <ul className="flex gap-1 rounded-full bg-[#f5f5f5] p-1.5">
         {TABS.map(({ label, href }) => (
           <li key={href}>
             <Link
               href={href}
               scroll={false}
               aria-current={pathname === href ? "page" : undefined}
-              className="block whitespace-nowrap rounded-full px-3 py-3 text-sm font-medium transition-colors hover:bg-brand-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark aria-[current=page]:bg-footer aria-[current=page]:text-white sm:px-6 sm:text-base"
+              className="block whitespace-nowrap rounded-full px-3 py-3 text-sm font-medium transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark aria-[current=page]:bg-footer aria-[current=page]:text-white sm:px-6 sm:text-base"
             >
               {label}
             </Link>

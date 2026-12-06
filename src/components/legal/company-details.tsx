@@ -5,15 +5,8 @@ export function EmailLink() {
   return <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
 }
 
-/** Who runs the website, as both legal pages need to say. */
-export function CompanyDetails() {
-  const { companyName, registrationNumber, address } = LEGAL_DETAILS;
-
-  return (
-    <p>
-      This website is run by {companyName} (“StackVest”, “we”, “us” or “our”).
-      Our company registration number is {registrationNumber}, and our business
-      address is {address}.
-    </p>
-  );
+/** The support number, which phones can call with one tap. */
+export function PhoneLink() {
+  const { supportPhone } = LEGAL_DETAILS;
+  return <a href={`tel:${supportPhone.replaceAll(" ", "")}`}>{supportPhone}</a>;
 }

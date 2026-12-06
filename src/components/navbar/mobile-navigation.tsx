@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { useRef } from "react";
-import { PRIMARY_LINK_GROUPS, SERVICES } from "@/config/site-navigation";
+import { hasDetails, PRIMARY_LINK_GROUPS } from "@/config/site-navigation";
 import { DownloadButton } from "./download-button";
-import { ServiceLink } from "./service-link";
+import { DetailedNavLink } from "./detailed-link";
 import { NAV_FOCUS_RING } from "./styles";
 
 const PANEL_ID = "mobile-menu";
@@ -46,7 +46,9 @@ export function MobileNavigation({
           className="size-6 fill-none stroke-current stroke-2"
           strokeLinecap="round"
         >
-          <path d={isOpen ? "M6 6l12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16"} />
+          <path
+            d={isOpen ? "M6 6l12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16"}
+          />
         </svg>
       </button>
       {/* Full screen, but behind the logo and the menu button. Only the links
@@ -60,12 +62,14 @@ export function MobileNavigation({
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-2">
           {PRIMARY_LINK_GROUPS.map(({ title, links }) => (
             <div key={title} className="mb-6">
-              <h2 className="text-sm font-semibold text-brand-dark/70">{title}</h2>
+              <h2 className="text-sm font-semibold text-brand-dark/70">
+                {title}
+              </h2>
               <ul className="mt-1">
-                {links === SERVICES
-                  ? SERVICES.map((service) => (
-                      <li key={service.href} className="-mx-3">
-                        <ServiceLink service={service} onClick={onClose} />
+                {hasDetails(links)
+                  ? links.map((link) => (
+                      <li key={link.href} className="-mx-3">
+                        <DetailedNavLink link={link} onClick={onClose} />
                       </li>
                     ))
                   : links.map(({ label, href }) => (

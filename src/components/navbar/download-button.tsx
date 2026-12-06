@@ -3,7 +3,8 @@ import type { Background } from "./use-background-behind";
 
 /** A dark button on light backgrounds, and a light button on dark ones. */
 const COLORS: Record<Background, string> = {
-  light: "bg-footer text-white hover:bg-brand hover:text-brand-dark focus-visible:outline-brand-dark",
+  light:
+    "bg-footer text-white hover:bg-brand hover:text-brand-dark focus-visible:outline-brand-dark",
   dark: "bg-white text-brand-dark hover:bg-brand focus-visible:outline-white",
   // dark:hover: is needed because dark: styles override hover: styles.
   page: "bg-footer text-white hover:bg-brand hover:text-brand-dark focus-visible:outline-brand-dark dark:bg-white dark:text-brand-dark dark:hover:bg-brand dark:focus-visible:outline-white",

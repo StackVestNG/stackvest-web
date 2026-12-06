@@ -21,7 +21,7 @@ export function FormPanel({
     <form
       onSubmit={onSubmit}
       aria-label={label}
-      className="rounded-3xl bg-brand-pale p-5 sm:p-8 lg:px-12 lg:py-16"
+      className="rounded-3xl bg-[#f5f5f5] p-5 sm:p-8 lg:px-12 lg:py-16"
     >
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
         <div className="min-w-0 space-y-10">{questions}</div>

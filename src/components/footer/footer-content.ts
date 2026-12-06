@@ -1,4 +1,7 @@
-import { PRIMARY_LINK_GROUPS, type SiteLinkGroup } from "@/config/site-navigation";
+import {
+  PRIMARY_LINK_GROUPS,
+  type SiteLinkGroup,
+} from "@/config/site-navigation";
 
 export const FOOTER_LINK_GROUPS: readonly SiteLinkGroup[] = [
   ...PRIMARY_LINK_GROUPS,
@@ -6,7 +9,8 @@ export const FOOTER_LINK_GROUPS: readonly SiteLinkGroup[] = [
     title: "Legal",
     links: [
       { label: "Terms & Conditions", href: "/terms" },
-      { label: "Privacy policy", href: "/privacy" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "AML Policy", href: "/aml" },
     ],
   },
 ];

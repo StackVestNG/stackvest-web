@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type SubmitEvent } from "react";
-import { sendProblemReport } from "@/app/feedback/actions";
+import { sendProblemReport } from "@/app/(site)/feedback/actions";
 import { rejectBlank } from "@/components/form/reject-blank";
 import { SubmitButton } from "@/components/form/submit-button";
 import { useFormSubmission } from "@/components/form/use-form-submission";

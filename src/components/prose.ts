@@ -1,0 +1,3 @@
+/** Styles plain paragraphs, lists and links in long-form text, such as legal pages and blog posts. */
+export const PROSE =
+  "space-y-4 leading-relaxed text-brand-dark/80 wrap-anywhere [&_a]:rounded-sm [&_a]:font-medium [&_a]:text-brand-dark [&_a]:underline [&_a]:decoration-brand [&_a]:decoration-2 [&_a]:underline-offset-4 [&_a:hover]:decoration-brand-dark [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-brand-dark [&_strong]:font-semibold [&_strong]:text-brand-dark [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-5 [&_li]:marker:text-brand";

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BrandPattern } from "@/components/brand-pattern";
 import { NAV_ICONS } from "@/components/navbar/detailed-link";
 import { SERVICES } from "@/config/site-navigation";
-import { AUDIENCES, VALUES } from "./about-content";
+import { AUDIENCES, SERVICE_DETAILS, VALUES } from "./about-content";
 import { DownloadAppButton } from "./download-app-button";
 
 const CONTAINER = "mx-auto max-w-6xl px-6";
@@ -82,35 +82,31 @@ export function ServicesSection() {
     <section
       aria-labelledby="services"
       data-background="light"
-      className="bg-white py-20 md:py-28"
+      className="bg-white py-24 md:py-36"
     >
       <div className={CONTAINER}>
-        <p className={`${EYEBROW} text-brand-dark/70`}>What you can do</p>
-        <h2 id="services" className={`${HEADING} mt-4 max-w-2xl`}>
-          Six services. One app.
+        <h2 id="services" className={`${HEADING} max-w-xl`}>
+          Six ways we make money simpler.
         </h2>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map(({ label, description, href, icon }) => {
+        {/* TODO: Link each item to its service page once those pages exist. */}
+        <ul className="mt-16 grid gap-x-12 gap-y-14 sm:grid-cols-2 md:mt-24 md:gap-y-20 lg:grid-cols-3">
+          {SERVICES.map(({ label, href, icon }) => {
             const Icon = NAV_ICONS[icon];
             return (
               <li key={href}>
-                <Link
-                  href={href}
-                  prefetch={false}
-                  className={`flex h-full flex-col rounded-3xl border border-brand-dark/10 p-6 transition-colors hover:border-brand hover:bg-brand-mist ${FOCUS_RING}`}
-                >
-                  <span className="flex size-11 items-center justify-center rounded-xl bg-brand-pale">
-                    <Icon
-                      aria-hidden="true"
-                      className="size-5"
-                      strokeWidth={1.75}
-                    />
-                  </span>
-                  <span className="mt-6 text-xl font-semibold tracking-tight">
-                    {label}
-                  </span>
-                  <span className="mt-2 text-brand-dark/75">{description}</span>
-                </Link>
+                <span className="flex size-10 items-center justify-center rounded-lg bg-[#f5f5f5] md:size-12 md:rounded-xl">
+                  <Icon
+                    aria-hidden="true"
+                    className="size-4 md:size-5"
+                    strokeWidth={1.5}
+                  />
+                </span>
+                <h3 className="mt-5 text-balance text-xl font-semibold tracking-tight md:mt-6 md:text-2xl">
+                  {label}
+                </h3>
+                <p className="mt-3 text-pretty text-base text-brand-dark/70">
+                  {SERVICE_DETAILS[icon]}
+                </p>
               </li>
             );
           })}
